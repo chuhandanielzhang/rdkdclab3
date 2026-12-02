@@ -22,7 +22,7 @@ try
         disp(g);
         disp(gReal);
         fprintf('norm(g - gReal) = %.3e\n', norm(g - gReal));
-        pause(3);
+        pause(15);
     end
 
     fprintf('\n(b) urBodyJacobian\n');
@@ -84,7 +84,7 @@ try
     pause(16);
     finalerr1 = urRRcontrol(gdesired, K, ur, type);
     fprintf('finalerr = %g cm\n', finalerr1);
-    pause(3);
+    pause(15);
 
     q_sing = [0; -pi/4; 0.005; -pi/2; pi/2; 0];
     ur.move_joints(q_sing, 15);
