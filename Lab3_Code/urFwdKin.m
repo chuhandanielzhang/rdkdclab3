@@ -1,11 +1,8 @@
 function gst = urFwdKin(q, type)
 % URFWDKIN  UR5/UR5e forward kinematics, tool0 in base_link
 
-if strcmpi(type, 'ur5')
-    L = [0.089159 0.425 0.39225 0.10915 0.09465 0.0823];
-else
-    L = [0.1625 0.425 0.3922 0.1333 0.0997 0.0996];
-end
+L = [0.1625 0.425 0.3922 0.1333 0.0997 0.0996];
+% L = [0.089159 0.425 0.39225 0.10915 0.09465 0.0823];
 
 w = [0 0 1;
      0 1 0;
