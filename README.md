@@ -58,6 +58,36 @@ cd ~/rdkdclab3/Lab3_Code
 lab3
 ```
 
+## 6. Robot demo (Task 1, lab1_1)
+
+Simulation first (TA check):
+
+```bash
+ros2 launch rdkdc ur5e_simulation.launch.py
+```
+
+```matlab
+cd ~/rdkdclab3/Lab1_Code
+lab1_1
+```
+
+Stop: `Ctrl+C` in terminal 1, `clear all` in MATLAB.
+
+Real robot (pendant in Remote Control, e-stop ready):
+
+```bash
+ros2 launch rdkdc ur5e_interface.launch.py
+# other IP: ros2 launch rdkdc ur5e_interface.launch.py robot_ip:=<ip>
+# UR5: ros2 launch rdkdc ur5_interface.launch.py
+```
+
+```matlab
+cd ~/rdkdclab3/Lab1_Code
+lab1_1
+```
+
+Stop: `Ctrl+C` in terminal 1, `clear all` in MATLAB.
+
 ## Files
 
 - `urFwdKin.m` - forward kinematics
@@ -67,3 +97,4 @@ lab3
 - `urRRcontrol.m` - resolved-rate controller
 - `lab3.m` - tests (a)-(e)
 - `lab3_symbolic.m` - symbolic FK and Jacobian for the report
+- `Lab1_Code/lab1_1.m` - joint moves for the robot demo
