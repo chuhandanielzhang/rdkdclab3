@@ -96,5 +96,4 @@ Stop: `Ctrl+C` in terminal 1, `clear all` in MATLAB.
 - `getXi.m` - twist from a homogeneous transform
 - `urRRcontrol.m` - resolved-rate controller
 - `lab3.m` - tests (a)-(e)
-- `lab3_symbolic.m` - symbolic FK and Jacobian for the report
 - `Lab1_Code/lab1_1.m` - joint moves for the robot demo
