@@ -24,6 +24,7 @@ try
         fprintf('norm(g - gReal) = %.3e\n', norm(g - gReal));
         pause(15);
     end
+    fwdKinToolFrame.disappear();
 
     fprintf('\n(b) urBodyJacobian\n');
     qb = [0.4; -1.1; 0.9; -1.3; 1.1; 0.7];
@@ -69,6 +70,10 @@ try
           urFwdKin(qb, type), ...
           [eye(3) [0.4; 0.1; -0.3]; 0 0 0 1], ...
           [1 0 0 0.1; 0 -1 0 0.2; 0 0 -1 0.3; 0 0 0 1]};
+    n = [-0.8; 0.5; 0.3] / norm([-0.8; 0.5; 0.3]);
+    for ang = [1e-9 1e-7 pi-1e-7 pi]
+        gd{end+1} = [expm(SKEW3(n * ang)) [0.2; 0.1; -0.3]; 0 0 0 1];
+    end
     for i = 1:numel(gd)
         xi = getXi(gd{i});
         fprintf('norm(expm(xi^) - g) = %.3e\n', norm(expm([SKEW3(xi(4:6)) xi(1:3); 0 0 0 0]) - gd{i}));
@@ -82,7 +87,7 @@ try
     goalFrame = tf_frame('base_link', 'goalFrame', gdesired);
     ur.move_joints(q_start, 15);
     pause(16);
-    finalerr1 = urRRcontrol(gdesired, K, ur, type);
+    [finalerr1, hist1] = urRRcontrol(gdesired, K, ur, type);
     fprintf('finalerr = %g cm\n', finalerr1);
     pause(15);
 
@@ -92,8 +97,28 @@ try
     finalerr2 = urRRcontrol(gdesired, K, ur, type);
     fprintf('finalerr = %g\n', finalerr2);
 
+    figure;
+    subplot(3, 1, 1);
+    plot(0:size(hist1, 1)-1, hist1(:, 1), 'LineWidth', 1.5);
+    yline(0.002, '--');
+    grid on;
+    ylabel('||v|| (m)');
+    subplot(3, 1, 2);
+    plot(0:size(hist1, 1)-1, hist1(:, 2), 'LineWidth', 1.5);
+    yline(0.01, '--');
+    grid on;
+    ylabel('||w|| (rad)');
+    subplot(3, 1, 3);
+    plot(0:size(hist1, 1)-1, hist1(:, 3), 'LineWidth', 1.5);
+    yline(0.01, '--');
+    grid on;
+    ylabel('\sigma_{min}');
+    xlabel('iteration');
+    saveas(gcf, 'lab3_e.png');
+
     ur.move_joints(ur.home, 15);
     pause(16);
+    goalFrame.disappear();
 catch ME
     clear ur
     rethrow(ME);
